@@ -1,0 +1,101 @@
+/* === Wrapper & Input === */
+.react-datepicker-wrapper input,
+.react-datepicker__input-container input {
+  @apply input w-full rounded-md border border-input bg-background px-3 py-2 text-foreground text-sm !important;
+  outline: none !important;
+}
+
+/* === Calendar === */
+.react-datepicker {
+  @apply bg-background border border-input rounded-md shadow-md text-foreground font-sans !important;
+  line-height: initial !important;
+  font-size: 0.875rem !important;
+}
+
+/* Header */
+.react-datepicker__header {
+  @apply bg-muted rounded-t-md border-b border-input text-center p-2 !important;
+}
+
+/* Navigation arrows */
+.react-datepicker__navigation {
+  @apply flex justify-center items-center absolute top-1 w-8 h-8 cursor-pointer text-foreground hover:text-primary !important;
+}
+.react-datepicker__navigation--previous { left: 2px !important; }
+.react-datepicker__navigation--next { right: 2px !important; }
+.react-datepicker__navigation-icon::before {
+  @apply border-foreground border-solid border-t-2 border-r-2 w-2 h-2 content-[''] absolute !important;
+}
+
+/* Days */
+.react-datepicker__day,
+.react-datepicker__day-name,
+.react-datepicker__time-name {
+  @apply inline-block w-8 h-8 text-center leading-8 m-0.5 rounded cursor-pointer text-foreground !important;
+}
+.react-datepicker__day:hover {
+  @apply bg-accent text-accent-foreground !important;
+}
+.react-datepicker__day--today {
+  @apply font-semibold underline !important;
+}
+.react-datepicker__day--disabled {
+  @apply text-muted-foreground cursor-not-allowed !important;
+}
+.react-datepicker__day--selected,
+.react-datepicker__day--in-range,
+.react-datepicker__day--keyboard-selected {
+  @apply bg-primary text-primary-foreground font-medium !important;
+}
+
+/* Time list */
+.react-datepicker__time-container {
+  @apply float-right border-l border-input w-20 !important;
+}
+.react-datepicker__time-list {
+  @apply overflow-y-auto max-h-48 !important;
+}
+.react-datepicker__time-list-item {
+  @apply px-2 py-1 text-sm rounded cursor-pointer text-foreground !important;
+}
+.react-datepicker__time-list-item:hover {
+  @apply bg-accent text-accent-foreground !important;
+}
+.react-datepicker__time-list-item--selected {
+  @apply bg-primary text-primary-foreground font-medium !important;
+}
+.react-datepicker__time-list-item--disabled {
+  @apply text-muted-foreground cursor-not-allowed !important;
+}
+
+/* Month / Year dropdowns */
+.react-datepicker__year-dropdown,
+.react-datepicker__month-dropdown,
+.react-datepicker__month-year-dropdown {
+  @apply bg-background border border-input rounded-md text-center shadow-md !important;
+}
+.react-datepicker__year-option,
+.react-datepicker__month-option,
+.react-datepicker__month-year-option {
+  @apply py-1 px-2 w-full cursor-pointer !important;
+}
+.react-datepicker__year-option:hover,
+.react-datepicker__month-option:hover,
+.react-datepicker__month-year-option:hover {
+  @apply bg-accent text-accent-foreground !important;
+}
+.react-datepicker__year-option--selected,
+.react-datepicker__month-option--selected,
+.react-datepicker__month-year-option--selected {
+  @apply bg-primary text-primary-foreground font-medium !important;
+}
+
+/* Today button */
+.react-datepicker__today-button {
+  @apply bg-muted border-t border-input text-center font-medium cursor-pointer px-2 py-1 rounded-b-md !important;
+}
+
+/* Portal for mobile */
+.react-datepicker__portal {
+  @apply fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 !important;
+}

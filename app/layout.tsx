@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/theme-provider";
+import { Toaster } from "@/components/ui/sonner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,11 +25,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#18181b] text-white`}>
+        <ThemeProvider attribute="class" defaultTheme="dark">
+          <div className="fixed top-0 left-0 w-full h-full z-0">
+            <div className="absolute inset-0 -z-10 bg-[radial-gradient(#2d2d32_1px,transparent_1px)] [background-size:20px_20px] opacity-15" />
+            <div
+              className="absolute left-[-150px] top-3/4 z-0 w-[300px] h-[1000px] rounded-full bg-[radial-gradient(ellipse_at_center,_#23232a,_#23232a)] blur-[150px] opacity-15 pointer-events-none"
+              style={{ transform: "translateY(-50%) rotate(70deg)" }}
+            />
+            <div
+              className="absolute right-[-150px] top-1/2 z-0 w-[300px] h-[1000px] rounded-full bg-[radial-gradient(ellipse_at_center,_#3b3b4f,_#3b3b4f)] blur-[150px] opacity-15 pointer-events-none"
+              style={{ transform: "translateY(-50%) rotate(-50deg)" }}
+            />
+          </div>
+
+          {children}
+        </ThemeProvider>
+        <Toaster />
       </body>
     </html>
   );
